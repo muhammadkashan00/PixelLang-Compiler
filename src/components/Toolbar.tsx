@@ -28,11 +28,11 @@ draw_rect 4, 4, 24, 24, yellow
 draw_pixel 10, 12, black
 draw_pixel 11, 12, black
 
-// Draw right eye  
+// Draw right eye
 draw_pixel 19, 12, black
 draw_pixel 20, 12, black
 
-// Draw mouth curve
+// Draw mouth
 draw_pixel 12, 20, black
 draw_pixel 13, 20, black
 draw_pixel 14, 20, black
@@ -42,7 +42,7 @@ draw_pixel 17, 20, black
 draw_pixel 18, 20, black
 `
   },
-  
+
   stripes: {
     name: '🌈 Rainbow Stripes',
     code: `canvas 32 32
@@ -50,11 +50,10 @@ draw_pixel 18, 20, black
 color red = (255, 0, 0)
 color orange = (255, 165, 0)
 color yellow = (255, 255, 0)
-color green = (0, 255, 0)
+color green = (0, 200, 0)
 color blue = (0, 0, 255)
 color purple = (128, 0, 128)
 
-// Draw horizontal stripes
 draw_rect 0, 0, 32, 5, red
 draw_rect 0, 5, 32, 5, orange
 draw_rect 0, 10, 32, 5, yellow
@@ -63,84 +62,272 @@ draw_rect 0, 21, 32, 5, blue
 draw_rect 0, 26, 32, 6, purple
 `
   },
-  
-  grid: {
-    name: '◾ Grid Pattern',
+
+  checkerboard: {
+    name: '◾ Checkerboard',
     code: `canvas 32 32
 
-color black = (0, 0, 0)
-color white = (255, 255, 255)
+color dark = (20, 20, 20)
+color light = (240, 240, 240)
+
+draw_rect 0, 0, 32, 32, light
 
 y = 0
 loop 4 times
   x = 0
   loop 4 times
-    draw_rect x, y, 8, 8, black
+    draw_rect x, y, 8, 8, dark
+    x = x + 16
+  end
+  y = y + 16
+end
+
+y = 8
+loop 4 times
+  x = 8
+  loop 4 times
+    draw_rect x, y, 8, 8, dark
     x = x + 16
   end
   y = y + 16
 end
 `
   },
-  
-  border: {
-    name: '⬜ Border Frame',
+
+  sunset: {
+    name: '🌅 Sunset Sky',
     code: `canvas 32 32
 
-color cyan = (0, 255, 255)
-color black = (0, 0, 0)
+color skyTop = (25, 25, 112)
+color skyMid = (255, 100, 50)
+color skyLow = (255, 60, 20)
+color sun = (255, 220, 0)
+color ground = (34, 139, 34)
+color darkGround = (0, 80, 0)
 
-// Draw outer border
-draw_rect 0, 0, 32, 32, cyan
-
-// Draw inner area
-draw_rect 2, 2, 28, 28, black
-
-// Draw inner border
-draw_rect 4, 4, 24, 24, cyan
+draw_rect 0, 0, 32, 8, skyTop
+draw_rect 0, 8, 32, 8, skyMid
+draw_rect 0, 16, 32, 6, skyLow
+draw_rect 12, 10, 8, 8, sun
+draw_rect 0, 22, 32, 6, ground
+draw_rect 0, 28, 32, 4, darkGround
 `
   },
-  
-  diamond: {
-    name: '◇ Diamond',
+
+  heart: {
+    name: '❤️ Pixel Heart',
     code: `canvas 32 32
 
-color white = (255, 255, 255)
-color purple = (128, 0, 128)
 
-// Draw diamond shape
-draw_pixel 16, 2, white
-draw_pixel 16, 3, white
+color bg = (15, 15, 25)
+color red = (220, 30, 60)
+color pink = (255, 100, 130)
 
-draw_pixel 14, 5, white
-draw_pixel 15, 5, white
-draw_pixel 17, 5, white
-draw_pixel 18, 5, white
+draw_rect 0, 0, 32, 32, bg
+draw_rect 4, 5, 6, 6, red
+draw_rect 22, 5, 6, 7, red
+draw_rect 2, 9, 28, 8, red
+draw_rect 6, 15, 20, 4, red
+draw_rect 10, 19, 12, 4, red
+draw_rect 13, 23, 6, 2, red
+draw_rect 15, 25, 2, 2, red
+draw_rect 5, 6, 2, 2, pink
+draw_rect 25, 6, 2, 2, pink
 
-draw_pixel 12, 8, white
-draw_pixel 13, 8, white
-draw_pixel 19, 8, white
-draw_pixel 20, 8, white
-
-draw_pixel 10, 10, white
-draw_pixel 11, 10, white
-draw_pixel 21, 10, white
-draw_pixel 22, 10, white
-
-draw_pixel 8, 12, white
-draw_pixel 9, 12, white
-draw_pixel 23, 12, white
-draw_pixel 24, 12, white
-
-draw_pixel 6, 14, white
-draw_pixel 7, 14, white
-draw_pixel 25, 14, white
-draw_pixel 26, 14, white
-
-// Center fill
-draw_rect 14, 16, 4, 4, purple
 `
-  }
+  },
+
+  tree: {
+    name: '🌲 Pine Tree',
+    code: `canvas 32 32
+
+color sky = (100, 180, 240)
+color darkGreen = (0, 100, 0)
+color green = (34, 139, 34)
+color brown = (101, 67, 33)
+color snow = (240, 248, 255)
+
+draw_rect 0, 0, 32, 32, sky
+draw_rect 15, 2, 2, 2, darkGreen
+draw_rect 13, 4, 6, 3, green
+draw_rect 11, 7, 10, 3, green
+draw_rect 9, 10, 14, 3, darkGreen
+draw_rect 7, 13, 18, 3, green
+draw_rect 5, 16, 22, 4, darkGreen
+draw_rect 3, 20, 26, 4, green
+draw_rect 15, 2, 2, 1, snow
+draw_rect 13, 4, 3, 1, snow
+draw_rect 11, 7, 3, 1, snow
+draw_rect 9, 10, 4, 1, snow
+draw_rect 13, 24, 6, 6, brown
+`
+  },
+
+  rocket: {
+    name: '🚀 Rocket Ship',
+    code: `canvas 32 32
+
+color bg = (5, 5, 20)
+color body = (200, 210, 220)
+color red = (220, 50, 50)
+color window = (100, 200, 255)
+color flame1 = (255, 180, 0)
+color flame2 = (255, 80, 0)
+color star = (255, 255, 200)
+
+draw_rect 0, 0, 32, 32, bg
+draw_pixel 2, 3, star
+draw_pixel 8, 7, star
+draw_pixel 25, 2, star
+draw_pixel 28, 10, star
+draw_pixel 4, 18, star
+draw_pixel 29, 22, star
+draw_rect 12, 4, 8, 18, body
+draw_rect 14, 2, 4, 2, red
+draw_rect 13, 3, 6, 2, red
+draw_rect 14, 8, 4, 4, window
+draw_rect 9, 16, 3, 6, red
+draw_rect 20, 16, 3, 6, red
+draw_rect 14, 22, 4, 4, flame1
+draw_rect 13, 24, 6, 3, flame1
+draw_rect 14, 26, 4, 4, flame2
+draw_rect 15, 28, 2, 3, flame2
+`
+  },
+
+  house: {
+    name: '🏠 Pixel House',
+    code: `canvas 32 32
+
+color sky = (135, 206, 235)
+color roof = (160, 50, 30)
+color wall = (240, 200, 150)
+color door = (101, 67, 33)
+color windowC = (150, 220, 255)
+color grass = (34, 139, 34)
+color chimney = (100, 100, 100)
+
+draw_rect 0, 0, 32, 32, sky
+draw_rect 0, 24, 32, 8, grass
+draw_rect 22, 6, 4, 8, chimney
+draw_rect 4, 12, 24, 4, roof
+draw_rect 6, 10, 20, 2, roof
+draw_rect 8, 8, 16, 2, roof
+draw_rect 10, 6, 12, 2, roof
+draw_rect 13, 4, 6, 2, roof
+draw_rect 4, 16, 24, 8, wall
+draw_rect 13, 18, 6, 6, door
+draw_rect 6, 17, 5, 5, windowC
+draw_rect 21, 17, 5, 5, windowC
+`
+  },
+
+  mountains: {
+    name: '⛰️ Mountain Scene',
+    code: `canvas 32 32
+
+color sky = (70, 130, 200)
+color moonY = (255, 240, 100)
+color snowPeak = (240, 248, 255)
+color mtn1 = (80, 80, 100)
+color mtn2 = (60, 60, 80)
+color pine = (0, 80, 0)
+color ground = (40, 100, 40)
+
+draw_rect 0, 0, 32, 32, sky
+draw_rect 24, 2, 6, 6, moonY
+draw_rect 0, 14, 32, 18, mtn2
+draw_rect 5, 10, 22, 4, mtn2
+draw_rect 12, 6, 8, 4, mtn2
+draw_rect 14, 4, 4, 2, mtn2
+draw_rect 14, 4, 4, 2, snowPeak
+draw_rect 12, 6, 8, 2, snowPeak
+draw_rect 0, 18, 32, 14, mtn1
+draw_rect 5, 14, 22, 4, mtn1
+draw_rect 11, 12, 10, 2, mtn1
+draw_rect 13, 10, 6, 2, mtn1
+draw_rect 13, 10, 6, 2, snowPeak
+draw_rect 11, 12, 10, 2, snowPeak
+draw_rect 0, 28, 32, 4, ground
+draw_rect 2, 24, 2, 4, pine
+draw_rect 1, 22, 4, 2, pine
+draw_rect 27, 24, 2, 4, pine
+draw_rect 26, 22, 4, 2, pine
+`
+  },
+
+  pacman: {
+    name: '👾 Pac-Man',
+    code: `canvas 32 32
+
+color bg = (0, 0, 0)
+color yellow = (255, 220, 0)
+color white = (255, 255, 255)
+color red = (255, 50, 50)
+color pink = (255, 180, 200)
+
+draw_rect 0, 0, 32, 32, bg
+draw_rect 2, 8, 14, 14, yellow
+draw_rect 4, 6, 10, 2, yellow
+draw_rect 4, 22, 10, 2, yellow
+draw_rect 10, 13, 6, 2, bg
+draw_rect 8, 15, 8, 2, bg
+draw_pixel 8, 9, bg
+draw_pixel 9, 9, bg
+draw_rect 20, 6, 10, 14, red
+draw_rect 20, 20, 2, 4, red
+draw_rect 24, 20, 2, 4, red
+draw_rect 28, 20, 2, 4, red
+draw_rect 22, 10, 2, 3, white
+draw_rect 26, 10, 2, 3, white
+draw_pixel 22, 11, pink
+draw_pixel 26, 11, pink
+`
+  },
+
+  snake: {
+    name: '🐍 Snake Pattern',
+    code: `canvas 32 32
+
+color bg = (10, 10, 10)
+color snake = (0, 200, 80)
+color snakeLight = (0, 255, 100)
+color eye = (255, 50, 50)
+
+draw_rect 0, 0, 32, 32, bg
+draw_rect 2, 2, 28, 4, snake
+draw_rect 26, 6, 4, 4, snake
+draw_rect 2, 10, 28, 4, snakeLight
+draw_rect 2, 14, 4, 4, snake
+draw_rect 2, 18, 28, 4, snake
+draw_rect 26, 22, 4, 4, snakeLight
+draw_rect 10, 26, 20, 4, snake
+draw_rect 26, 2, 4, 4, snakeLight
+draw_pixel 2, 3, eye
+`
+  },
+
+  diamond: {
+    name: '💎 Diamond Gem',
+    code: `canvas 32 32
+
+color bg = (5, 5, 30)
+color blue = (30, 100, 255)
+color lightBlue = (100, 180, 255)
+color white = (220, 240, 255)
+
+draw_rect 0, 0, 32, 32, bg
+draw_rect 10, 4, 12, 2, lightBlue
+draw_rect 8, 6, 16, 2, blue
+draw_rect 6, 8, 20, 8, blue
+draw_rect 8, 16, 16, 4, lightBlue
+draw_rect 10, 20, 12, 4, blue
+draw_rect 12, 24, 8, 4, lightBlue
+draw_rect 14, 28, 4, 2, blue
+draw_rect 10, 6, 4, 2, white
+draw_rect 8, 8, 2, 4, white
+`
+  },
 };
 
 
@@ -162,11 +349,11 @@ const Toolbar: React.FC<ToolbarProps> = ({ onRun, onClear, onExportCode, onLoadE
 
   const handleDownload = () => {
     let canvas = exportCanvasRef.current;
-    
+
     if (!canvas) {
       canvas = document.querySelector('canvas');
     }
-    
+
     if (canvas) {
       const link = document.createElement('a');
       link.download = 'pixel-art.png';
@@ -183,7 +370,7 @@ const Toolbar: React.FC<ToolbarProps> = ({ onRun, onClear, onExportCode, onLoadE
 
   const handleSelectExample = (code: string) => {
     if (!code) return;
-    
+
     // Use window.confirm directly for robustness
     if (window.confirm('⚠️ Loading this example will replace your current code.\n\nContinue?')) {
       onLoadExample(code);
@@ -199,19 +386,19 @@ const Toolbar: React.FC<ToolbarProps> = ({ onRun, onClear, onExportCode, onLoadE
 
   return (
     <div className="flex items-center gap-3">
-      <button 
+      <button
         onClick={onRun}
         className="flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white rounded-lg font-semibold text-sm transition-all shadow-lg shadow-blue-900/40 active:scale-95"
       >
         <Play size={16} fill="currentColor" />
         Compile & Run
       </button>
-      
+
       <div className="h-6 w-px bg-slate-800" />
-      
+
       <div className="flex items-center gap-2">
-        <button 
-          className="p-2 text-slate-400 hover:text-white hover:bg-slate-800 rounded-lg transition-all" 
+        <button
+          className="p-2 text-slate-400 hover:text-white hover:bg-slate-800 rounded-lg transition-all"
           title="Code is auto-saved to browser"
           disabled
         >
@@ -221,33 +408,33 @@ const Toolbar: React.FC<ToolbarProps> = ({ onRun, onClear, onExportCode, onLoadE
           {saveStatus === 'saved' ? '✓ Saved' : saveStatus === 'saving' ? 'Saving...' : 'Unsaved'}
         </span>
       </div>
-      
-      <button 
+
+      <button
         onClick={handleDownload}
-        className="p-2 text-slate-400 hover:text-white hover:bg-slate-800 rounded-lg transition-all" 
+        className="p-2 text-slate-400 hover:text-white hover:bg-slate-800 rounded-lg transition-all"
         title="Download PNG"
       >
         <Download size={20} />
       </button>
 
-      <button 
+      <button
         onClick={onExportCode}
-        className="p-2 text-slate-400 hover:text-white hover:bg-slate-800 rounded-lg transition-all" 
+        className="p-2 text-slate-400 hover:text-white hover:bg-slate-800 rounded-lg transition-all"
         title="Export Code as .px file"
       >
         <FileDown size={20} />
       </button>
 
-      <button 
+      <button
         onClick={onClear}
-        className="p-2 text-slate-400 hover:text-red-400 hover:bg-slate-800 rounded-lg transition-all" 
+        className="p-2 text-slate-400 hover:text-red-400 hover:bg-slate-800 rounded-lg transition-all"
         title="Clear all code (cannot be undone)"
       >
         <Trash2 size={20} />
       </button>
 
       {hasBackup && onRestoreBackup && (
-        <button 
+        <button
           onClick={onRestoreBackup}
           className="px-3 py-1.5 text-xs font-semibold text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-700 rounded-lg transition-all border border-slate-700 hover:border-slate-600"
           title="Restore previous code before loading example"
@@ -259,13 +446,12 @@ const Toolbar: React.FC<ToolbarProps> = ({ onRun, onClear, onExportCode, onLoadE
       <div className="h-6 w-px bg-slate-800" />
 
       <div className="relative" ref={dropdownRef}>
-        <button 
+        <button
           onClick={() => setShowExamples(!showExamples)}
-          className={`flex items-center gap-2 px-3 py-1.5 border rounded-lg text-xs font-semibold transition-all ${
-            showExamples 
-              ? 'border-blue-500 bg-blue-500/10 text-white shadow-[0_0_15px_rgba(59,130,246,0.2)]' 
-              : 'border-slate-700 hover:border-slate-500 text-slate-400 hover:text-white bg-slate-900/50'
-          }`}
+          className={`flex items-center gap-2 px-3 py-1.5 border rounded-lg text-xs font-semibold transition-all ${showExamples
+            ? 'border-blue-500 bg-blue-500/10 text-white shadow-[0_0_15px_rgba(59,130,246,0.2)]'
+            : 'border-slate-700 hover:border-slate-500 text-slate-400 hover:text-white bg-slate-900/50'
+            }`}
         >
           <Sparkles size={14} className={showExamples ? 'text-blue-400' : 'text-amber-400'} />
           Examples
@@ -273,7 +459,7 @@ const Toolbar: React.FC<ToolbarProps> = ({ onRun, onClear, onExportCode, onLoadE
 
         <AnimatePresence>
           {showExamples && (
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0, y: 8, scale: 0.95 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 8, scale: 0.95 }}
