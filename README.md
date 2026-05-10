@@ -68,7 +68,7 @@ The logic is executed to produce a list of **Render Commands**, which are then p
 
 ### Execution
 - Start the frontend: `npm run dev`
-- Start the backend: `npm run server` (in the backend folder)
+- Start the backend: `npm run server` (in the backend folder) or `npm start`
 
 ## 🎨 Example Code
 ```pixellang
